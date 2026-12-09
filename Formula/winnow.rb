@@ -8,8 +8,8 @@ class Winnow < Formula
 
   desc "Organize, deduplicate, and keep the best from your media library"
   homepage "https://github.com/lgtm-hq/winnow"
-  url "https://files.pythonhosted.org/packages/04/41/5a3edd2150469d0b86a8752ffd33d7e2bb713e8d7ef54c5be8ec13a1fc7a/winnow_media-0.37.21.tar.gz"
-  sha256 "4d3fa005dc9cca5f2e50cf3c34008d5181b80948f4d8bc460d7a9c40b01022ad"
+  url "https://files.pythonhosted.org/packages/82/1b/02e1cf41b54662a56d26583def862785f4ce2bc1b7b3b73a023136fe811e/winnow_media-0.38.0.tar.gz"
+  sha256 "38b5d3871669f689635433ca88446e59c003826e6cb5d94522db26cb1d8b3220"
   license "MIT"
 
   livecheck do
@@ -126,12 +126,12 @@ class Winnow < Formula
   # pillow_heif bundles libheif and needs it to build from source - use platform-specific wheels
   resource "pillow-heif" do
     on_arm do
-      url "https://files.pythonhosted.org/packages/29/96/4170d91441cbb3336dbe02155b57c0004b2516a40538f7aae8c0b8af497d/pillow_heif-1.8.1-cp313-cp313-macosx_11_0_arm64.whl"
-      sha256 "98c500475f3add0d2ac4a6686b925c22fd0cf05def1ce977fec8ec753dabd66a"
+      url "https://files.pythonhosted.org/packages/cf/ab/4df100913a19c97752366280a01ab432ddc383f601c5d3bce0e02d95219a/pillow_heif-1.9.0-cp313-cp313-macosx_11_0_arm64.whl"
+      sha256 "264e8b432d039b82af181d8455ac17862b48becac67094c9909b969521e6019c"
     end
     on_intel do
-      url "https://files.pythonhosted.org/packages/8a/3a/6d395d48eca2914c8cc9b38d589c3e2c61e33ca531e3a7514dd359be85fb/pillow_heif-1.8.1-cp313-cp313-macosx_10_15_x86_64.whl"
-      sha256 "05cc2b14203cdb9d0a1f44d47657fa2d2bf12f6fff8d2e2873c2a1d837198aa9"
+      url "https://files.pythonhosted.org/packages/79/92/c0ea234bf73cd353d99ab59a377aff3838a90482fad34f47f2d36fb258f6/pillow_heif-1.9.0-cp313-cp313-macosx_10_15_x86_64.whl"
+      sha256 "9e1de7be9adcdde967796e0147839d49bf6fd7c600dd077c25092cb257f3c72a"
     end
   end
   # pydantic_core requires Rust to build - use platform-specific wheels
