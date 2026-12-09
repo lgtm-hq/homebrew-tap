@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/b5/b9/e60aebc5d172018d0aa494525158cad66137b7c09ec86dc208bcdcf145e2/lintro-0.184.0.tar.gz"
-  sha256 "151f4ae3bcbc04ce7bf4a00c4d8e1786d25f2f291b29ddb054f58d92d40de165"
+  url "https://files.pythonhosted.org/packages/11/56/4309d554cb8167a8a8718a17cd0af06df877676b60408630d918f3d322a3/lintro-0.184.1.tar.gz"
+  sha256 "e53607b1ba627d78bb15bf0bbf34d8860d6d9430e95bc9562092f12469621306"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -153,8 +153,8 @@ class LintroFull < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz"
-    sha256 "c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d"
+    url "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
+    sha256 "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
   end
 
   resource "pydantic" do
