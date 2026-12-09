@@ -24,16 +24,16 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.184.0/lintro-macos-arm64"
-      sha256 "6daba642e9dceab91261b67d88849e196758b3719c2218f88c131cc0c2a33fe3"
+      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.184.1/lintro-macos-arm64"
+      sha256 "9acacf9937d228a70dea0caeb5543fffeb1a62d836040fc9bcef4c048896a56f"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
       # Intel Macs install the same version from the PyPI sdist into a
       # Homebrew Python virtualenv. Every Python dependency is a url+sha256
       # pinned resource below; nothing is resolved from PyPI at install time.
-      url "https://files.pythonhosted.org/packages/b5/b9/e60aebc5d172018d0aa494525158cad66137b7c09ec86dc208bcdcf145e2/lintro-0.184.0.tar.gz"
-      sha256 "151f4ae3bcbc04ce7bf4a00c4d8e1786d25f2f291b29ddb054f58d92d40de165"
+      url "https://files.pythonhosted.org/packages/11/56/4309d554cb8167a8a8718a17cd0af06df877676b60408630d918f3d322a3/lintro-0.184.1.tar.gz"
+      sha256 "e53607b1ba627d78bb15bf0bbf34d8860d6d9430e95bc9562092f12469621306"
 
       depends_on "rust" => :build
       depends_on "libyaml"
@@ -91,8 +91,8 @@ class Lintro < Formula
       end
 
       resource "httpcore2" do
-        url "https://files.pythonhosted.org/packages/05/38/48d4836fd8711f0ab56f33a4018dcd1a3bea4ba783780c8750f4c2ecbd62/httpcore2-2.18.0.tar.gz"
-        sha256 "b1214ec379c7f96d8c7c587fb4d7fe13489c399899705c2f2d99a1a1051d3e18"
+        url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
+        sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
       end
 
       resource "httpx" do
@@ -101,8 +101,8 @@ class Lintro < Formula
       end
 
       resource "httpx2" do
-        url "https://files.pythonhosted.org/packages/4b/4d/9ed9d75337432185bb42e00b615ad6054db6a9e09157533cce0cc71ce824/httpx2-2.18.0.tar.gz"
-        sha256 "a979cb9e0b67d5de238b5abb039f5342c2501fd2d09772843947ebe7bc699601"
+        url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
+        sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
       end
 
       resource "identify" do
@@ -151,8 +151,8 @@ class Lintro < Formula
       end
 
       resource "opentelemetry-api" do
-        url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
-        sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
+        url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
+        sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
       end
 
       resource "packaging" do
@@ -241,8 +241,8 @@ class Lintro < Formula
       end
 
       resource "uvicorn" do
-        url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-        sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+        url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+        sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
       end
 
       resource "watchdog" do
