@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/11/56/4309d554cb8167a8a8718a17cd0af06df877676b60408630d918f3d322a3/lintro-0.184.1.tar.gz"
-  sha256 "e53607b1ba627d78bb15bf0bbf34d8860d6d9430e95bc9562092f12469621306"
+  url "https://files.pythonhosted.org/packages/1f/76/3336ea36aa1471e477d810878da1b5d1ac17026e054696ed1ffc7c97f9a2/lintro-0.184.2.tar.gz"
+  sha256 "37a1e4783754e613e0f11e1734413c0a9354118904ed4a2b2de239e837ea9e92"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -58,8 +58,8 @@ class LintroFull < Formula
   end
 
   resource "astroid" do
-    url "https://files.pythonhosted.org/packages/5d/7c/62911b87cfca42a8af4f1cb0fcc074bcd27b462e78b61e43a9a79064456b/astroid-4.4.0.tar.gz"
-    sha256 "71209faedbcdf7e1dac69e371fcc243bc17fbed08c605e6578bb706bb8408b6a"
+    url "https://files.pythonhosted.org/packages/81/eb/733b277584a6b87059e42b97891eb34a5c347589cddd010636231ac6a5a4/astroid-4.4.1.tar.gz"
+    sha256 "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
   end
 
   resource "certifi" do
@@ -168,8 +168,8 @@ class LintroFull < Formula
   end
 
   resource "pylint" do
-    url "https://files.pythonhosted.org/packages/e5/68/c205f6074acbaac2390c4bcba30ae2604fb5434e834508225f4ce2503393/pylint-4.1.5.tar.gz"
-    sha256 "e6f1b42eefe7ac926ea0eb50f9528466610e6d77144a3e32357b992aa1adc6d5"
+    url "https://files.pythonhosted.org/packages/30/5e/5a1e8c476c1a5905cbd7bc19057e1e21bab8d24dc3e6379538ad77351728/pylint-4.2.0.tar.gz"
+    sha256 "6549f5534b6236aaa0848657a049b1a87cf95613f2bc7927aeb8301f744307d2"
   end
 
   resource "pyyaml" do
