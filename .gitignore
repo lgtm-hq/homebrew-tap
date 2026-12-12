@@ -4,3 +4,4 @@
 .lgtm-ci-tooling/
 coverage/
 __pycache__/
+.lintro-cache/

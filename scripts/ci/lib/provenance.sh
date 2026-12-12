@@ -117,8 +117,9 @@ else:
 # Usage: verify_attestation <file> <label> <repo> <signer-workflow> <require>
 # The identity is `--repo <repo> --signer-workflow <signer-workflow>`; gh
 # rejects --signer-repo alongside --signer-workflow, and the workflow path
-# already names the signing repository. Needs egress to api.github.com and
-# tuf-repo-cdn.sigstore.dev. An empty identity is a configuration error,
+# already names the signing repository. Needs egress to api.github.com,
+# tuf-repo-cdn.sigstore.dev and tmaproduction.blob.core.windows.net (the
+# attestation bundles). An empty identity is a configuration error,
 # never a skip (provenance_mode decides whether checks run at all).
 verify_attestation() {
 	local file="$1"

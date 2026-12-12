@@ -25,9 +25,12 @@ jobs:
       # workspace-local actions anyway. The allowlist must be a literal,
       # space-separated folded scalar (replace semantics): the pypi preset
       # equivalent plus setup-uv/astral download endpoints, release asset
-      # downloads, and the Sigstore TUF root that `gh attestation verify`
-      # fetches (attestations themselves come from api.github.com; PEP 740
-      # provenance from pypi.org).
+      # downloads, and what `gh attestation verify` fetches: the Sigstore TUF
+      # root, the attestation list from api.github.com, and each attestation
+      # bundle from GitHub's attestation store on
+      # tmaproduction.blob.core.windows.net (the API returns a bundle URL
+      # there; without the host every lintro update failed from 2026-12-09
+      # with "failed to fetch bundle"). PEP 740 provenance comes from pypi.org.
       - name: Harden runner
         # yamllint disable-line rule:line-length
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -48,6 +51,7 @@ jobs:
             test.pypi.org:443
             upload.pypi.org:443
             tuf-repo-cdn.sigstore.dev:443
+            tmaproduction.blob.core.windows.net:443
 
       - name: Checkout
         # yamllint disable-line rule:line-length
