@@ -163,8 +163,10 @@ For lintro the identities are py-lintro's nested reusable `build-binaries.yml`
 (binaries) and lgtm-ci's `reusable-build-python-dist.yml` (sdist/wheel), with
 `publish-pypi-on-tag.yml` as the PyPI Trusted Publisher; py-lintro ships
 attested artifacts and `<asset>.intoto.jsonl` bundles since
-lgtm-hq/py-lintro#2562. `gh attestation verify` needs egress to `api.github.com`
-and `tuf-repo-cdn.sigstore.dev`; both are in the `update-formula.yml`
+lgtm-hq/py-lintro#2562. `gh attestation verify` needs egress to
+`api.github.com`, `tuf-repo-cdn.sigstore.dev` and
+`tmaproduction.blob.core.windows.net` (where GitHub stores the attestation
+bundles the API points to); all three are in the `update-formula.yml`
 harden-runner allowlist.
 
 Formula CI (`validate-homebrew-formula.yml`) installs each validated formula
