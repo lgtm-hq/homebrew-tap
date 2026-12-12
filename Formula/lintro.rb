@@ -24,16 +24,16 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.184.2/lintro-macos-arm64"
-      sha256 "f0b96e8a95c8b25c8ff161361b18c36655b7d51b956ebca791f0c69577d0ce66"
+      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.189.0/lintro-macos-arm64"
+      sha256 "f0243701d6b4923a91c32f477b3acd0285a7185a1932f5194656bda12cfbf028"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
       # Intel Macs install the same version from the PyPI sdist into a
       # Homebrew Python virtualenv. Every Python dependency is a url+sha256
       # pinned resource below; nothing is resolved from PyPI at install time.
-      url "https://files.pythonhosted.org/packages/1f/76/3336ea36aa1471e477d810878da1b5d1ac17026e054696ed1ffc7c97f9a2/lintro-0.184.2.tar.gz"
-      sha256 "37a1e4783754e613e0f11e1734413c0a9354118904ed4a2b2de239e837ea9e92"
+      url "https://files.pythonhosted.org/packages/78/56/672ad4431da67bdbf61cbd5c971f8197472bb0be7c4727f7e91d3f2198b0/lintro-0.189.0.tar.gz"
+      sha256 "5d544224c904b533ec95f2e2277d14c8c92bbc776fbe9d0197272844e341d662"
 
       depends_on "rust" => :build
       depends_on "libyaml"
@@ -111,8 +111,8 @@ class Lintro < Formula
       end
 
       resource "idna" do
-        url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-        sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+        url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+        sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
       end
 
       resource "jsonschema" do
