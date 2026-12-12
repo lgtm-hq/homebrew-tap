@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/1f/76/3336ea36aa1471e477d810878da1b5d1ac17026e054696ed1ffc7c97f9a2/lintro-0.184.2.tar.gz"
-  sha256 "37a1e4783754e613e0f11e1734413c0a9354118904ed4a2b2de239e837ea9e92"
+  url "https://files.pythonhosted.org/packages/78/56/672ad4431da67bdbf61cbd5c971f8197472bb0be7c4727f7e91d3f2198b0/lintro-0.189.0.tar.gz"
+  sha256 "5d544224c904b533ec95f2e2277d14c8c92bbc776fbe9d0197272844e341d662"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -108,8 +108,8 @@ class LintroFull < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "import-linter" do
@@ -220,12 +220,12 @@ class LintroFull < Formula
   # grimp (import-linter) builds a Rust extension - use platform-specific wheels
   resource "grimp" do
     on_arm do
-      url "https://files.pythonhosted.org/packages/4b/f4/7d59b62774acdd71b147f21fd434bb22f105d2fce44db79f35d23fda0920/grimp-3.20-cp313-cp313-macosx_11_0_arm64.whl"
-      sha256 "7da53af57d8f8789655e513f57332ab7604cd89b6c80c6e9ad4d8caa5f7ac630"
+      url "https://files.pythonhosted.org/packages/3b/64/8414b658fd0880cba8cd34a811c66990679ebf8148de9a4e460b5a1ef0b7/grimp-3.21-cp313-cp313-macosx_11_0_arm64.whl"
+      sha256 "f70ddeef516e3cbbe2157b960ddb7ce4f7435a0f7ac7dae08b84109fb168236c"
     end
     on_intel do
-      url "https://files.pythonhosted.org/packages/2f/cc/916d444d13987babaea358f179efb093e41b0c0f732c82d08108245062ba/grimp-3.20-cp313-cp313-macosx_10_12_x86_64.whl"
-      sha256 "a5ad98fe1421c1007508a6bce595630385920340fbc2b43588c80ad73cefcb92"
+      url "https://files.pythonhosted.org/packages/43/89/f6c5f751c34932b791ff3ade8e27a150a56e3862b063320f1a06558b9ed4/grimp-3.21-cp313-cp313-macosx_10_12_x86_64.whl"
+      sha256 "92bedc91a51e91ad19736412f23f7c2d3a78d7564af88f06d002d5bd317e6549"
     end
   end
   # pydantic-core requires Rust to build - use platform-specific wheels
