@@ -8,7 +8,7 @@ ensure_uv() {
 
 	# CI shell-tests do not run setup-python. Install a pinned uv release binary
 	# (not curl|sh) so the download is version-locked and fails closed on HTTP errors.
-	local uv_version="0.9.26"
+	local uv_version="0.13.15"
 	local arch
 	case "$(uname -m)" in
 	arm64 | aarch64) arch="aarch64" ;;
