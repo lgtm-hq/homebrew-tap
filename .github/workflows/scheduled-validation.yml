@@ -26,7 +26,7 @@ jobs:
     runs-on: ${{ vars.LGTM_CI_RUNNER || 'ubuntu-26.04' }}
     timeout-minutes: 10
     env:
-      LGTM_CI_TOOLING_REF: 8f0fd9339df5d30a529aa572ceb51345b8be33a0 # v0.79.2
+      LGTM_CI_TOOLING_REF: 5d9a24564b57557c47b030562d49eb300c2c9894 # v0.124.0
     outputs:
       drift_report: ${{ steps.version-check.outputs.drift_report }}
       has_drift: ${{ steps.version-check.outputs.has_drift }}

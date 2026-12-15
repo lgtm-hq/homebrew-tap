@@ -3,7 +3,7 @@
 # Purpose: Resolve and source lgtm-ci publish tooling for tap scripts.
 
 # shellcheck disable=SC2034
-LGTM_CI_TOOLING_REF="${LGTM_CI_TOOLING_REF:-8f0fd9339df5d30a529aa572ceb51345b8be33a0}" # v0.79.2
+LGTM_CI_TOOLING_REF="${LGTM_CI_TOOLING_REF:-5d9a24564b57557c47b030562d49eb300c2c9894}" # v0.124.0
 
 _lgtm_ci_tooling_ready() {
 	local dir="$1"
