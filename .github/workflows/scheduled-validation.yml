@@ -66,7 +66,8 @@ jobs:
   validate-formula:
     name: Validate Formula Installation
     runs-on: macos-26
-    timeout-minutes: 20
+    # Same full-tap install as PR validation; 20 min is no longer enough.
+    timeout-minutes: 40
     steps:
       - name: Checkout
         # yamllint disable-line rule:line-length

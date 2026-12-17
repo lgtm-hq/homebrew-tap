@@ -57,7 +57,9 @@ jobs:
     needs: changes
     # macOS/Homebrew when formula files change; cheap Ubuntu no-op otherwise.
     runs-on: ${{ needs.changes.outputs.runner }}
-    timeout-minutes: 20
+    # Full validation (every formula, from source) took ~17 min on 2026-12-15
+    # and now overruns 20 min, cancelling the release bot's tap PRs (#702).
+    timeout-minutes: 40
     steps:
       - name: Checkout
         if: needs.changes.outputs.formula == 'true'
