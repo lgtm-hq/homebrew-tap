@@ -66,7 +66,7 @@ jobs:
   validate-formula:
     name: Validate Formula Installation
     runs-on: macos-26
-    # Same full-tap install as PR validation; 20 min is no longer enough.
+    # Installs every formula from source; 20 min is no longer enough.
     timeout-minutes: 40
     steps:
       - name: Checkout

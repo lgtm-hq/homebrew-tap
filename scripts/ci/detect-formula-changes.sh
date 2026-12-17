@@ -9,8 +9,11 @@
 #
 # Selection by event:
 #   pull_request / merge_group (BASE_SHA set)
-#       Any formula-related change validates every formula; anything else
-#       validates nothing. This is the full check before a merge.
+#       Only the formulas the change affected, diffed BASE_SHA...HEAD_SHA,
+#       with the same mapping as a push below, plus the tap formulas linked to
+#       them by conflicts_with/depends_on (pushes get the same expansion). Validating every formula on
+#       every formula PR overran the job timeout once the tap grew (a
+#       one-formula release-bot PR took >20 min, homebrew-tap#702).
 #   push (EVENT_NAME=push)
 #       Only the formulas the push affected (lgtm-hq/homebrew-tap#661), diffed
 #       from the push's `before` commit:
@@ -58,8 +61,6 @@ PUSH_BEFORE="${PUSH_BEFORE:-}"
 BASE_SHA="${BASE_SHA:-}"
 HEAD_SHA="${HEAD_SHA:-HEAD}"
 
-# Paths whose changes require formula validation (pull requests: all of it).
-FORMULA_PATH_REGEX='^(Formula/|formulas/|scripts/|\.gitattributes$|\.github/workflows/(validate-homebrew-formula|update-formula)\.yml$)'
 # Shared paths that can affect every formula: the generator, its templates and
 # scripts, the validation scripts and the workflows that run them, and
 # .gitattributes, which decides the bytes of every checked-out formula.
@@ -105,7 +106,7 @@ formula_exists() {
 # rename or move (git shows only the destination otherwise, so moving a file
 # out of Formula/ or scripts/ would select nothing), and core.quotePath=false
 # prints non-ASCII names as-is instead of quoted, which would defeat the ^
-# anchors below. Names git still quotes select every formula on a push.
+# anchors below. Names git still quotes select every formula.
 changed_paths() {
 	git -c core.quotePath=false diff --name-only --no-renames "$@"
 }
@@ -162,6 +163,58 @@ push_base_is_usable() {
 	git merge-base --is-ancestor "$PUSH_BEFORE" "$HEAD_SHA" 2>/dev/null
 }
 
+# Print the tap formulas a formula is linked to by `conflicts_with` or
+# `depends_on`, in either direction, one per line. Homebrew audits such links
+# from both sides (a conflict must be declared by both formulas), so editing
+# one side alone can break the other: dropping `conflicts_with "lintro"` from
+# lintro-full passes lintro-full's audit and fails lintro's.
+linked_formulas() {
+	local name="$1" file other
+	local link_regex='^[[:space:]]*(conflicts_with|depends_on)[[:space:]]+"'
+	for file in "$REPO_ROOT"/Formula/*.rb; do
+		[[ -f "$file" ]] || continue
+		other="$(basename "$file" .rb)"
+		[[ "$other" == "$name" ]] && continue
+		# other -> name: another formula declares a link to this one.
+		if grep -qE "${link_regex}${name}\"" "$file"; then
+			echo "$other"
+		# name -> other: this formula declares a link to another tap formula.
+		elif grep -qE "${link_regex}${other}\"" "$REPO_ROOT/Formula/${name}.rb"; then
+			echo "$other"
+		fi
+	done
+}
+
+# Add every tap formula linked to a selected one (see linked_formulas).
+with_linked_formulas() {
+	local name
+	while IFS= read -r name; do
+		[[ -z "$name" ]] && continue
+		echo "$name"
+		[[ "$name" == "$ALL" ]] && continue
+		linked_formulas "$name"
+	done
+}
+
+# Validate exactly what the changed paths select, plus formulas linked to
+# them: nothing, some formulas, or every formula. $1 names the change in log
+# lines ("push", "pull request", "merge group").
+decide() {
+	local what="$1" selected
+	selected="$(select_formulas <<<"$changed" | with_linked_formulas | LC_ALL=C sort -u)"
+	if [[ -z "$selected" ]]; then
+		echo "No formula-related changes in this ${what}; nothing to validate."
+		emit "false" ""
+	elif grep -qxF "$ALL" <<<"$selected"; then
+		emit_all "the ${what} changed files shared by every formula"
+	else
+		selected="$(tr '\n' ' ' <<<"$selected")"
+		selected="${selected% }"
+		echo "Validating formulas changed by this ${what}: ${selected}"
+		emit "true" "$selected"
+	fi
+}
+
 if [[ "$EVENT_NAME" == "push" ]]; then
 	if [[ -n "${CHANGED_FILES:-}" ]]; then
 		changed="$CHANGED_FILES"
@@ -171,19 +224,7 @@ if [[ "$EVENT_NAME" == "push" ]]; then
 		emit_all "no usable push base (first push, force-push or unknown commit)"
 		exit 0
 	fi
-
-	selected="$(select_formulas <<<"$changed" | LC_ALL=C sort -u)"
-	if [[ -z "$selected" ]]; then
-		echo "No formula-related changes in this push; nothing to validate."
-		emit "false" ""
-	elif grep -qxF "$ALL" <<<"$selected"; then
-		emit_all "the push changed files shared by every formula"
-	else
-		selected="$(tr '\n' ' ' <<<"$selected")"
-		selected="${selected% }"
-		echo "Validating formulas changed by this push: ${selected}"
-		emit "true" "$selected"
-	fi
+	decide "push"
 	exit 0
 fi
 
@@ -196,10 +237,8 @@ elif [[ -z "$BASE_SHA" ]]; then
 else
 	changed="$(changed_paths "${BASE_SHA}...${HEAD_SHA}")"
 fi
-
-# A name git still quotes (see changed_paths) counts as formula-related.
-if grep -qE "$FORMULA_PATH_REGEX|^\"" <<<"$changed"; then
-	emit_all "formula-related files changed"
+if [[ "$EVENT_NAME" == "merge_group" ]]; then
+	decide "merge group"
 else
-	emit "false" ""
+	decide "pull request"
 fi

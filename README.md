@@ -175,17 +175,20 @@ smoke check; a formula that does not install fails the run. Accepted audit
 findings are listed explicitly in `scripts/ci/validate-formulas.sh`.
 `scripts/ci/detect-formula-changes.sh` decides what a run validates:
 
-- Pull requests and the merge queue validate every formula when a
-  formula-related path changed (`Formula/`, `formulas/`, `scripts/`,
-  `.gitattributes`, the validation and update workflows), and nothing otherwise.
+- Pull requests and the merge queue validate only the formulas they changed,
+  plus any tap formula linked to those by `conflicts_with` or `depends_on` (for
+  example `lintro` and `lintro-full`). Changes to shared files (`scripts/`,
+  `.gitattributes`, the validation and update workflows) validate every formula;
+  changes elsewhere validate nothing.
 - Manual runs and the weekly `scheduled-validation.yml` validate every formula.
 - A push to `main` validates only the formulas it changed: a formula file
-  selects that formula, a `formulas/*.yml` selects every key it defines. Shared
-  scripts or workflows, a deleted, moved or renamed formula-related file, a
-  config layout the shell reader does not understand, or a first or force-pushed
-  `main` select every formula. `pyproject.toml` and `uv.lock` select nothing:
-  they feed only the generator, and a formula it rewrites is validated when that
-  rewrite is pushed.
+  selects that formula, a `formulas/*.yml` selects every key it defines, and any
+  tap formula linked to a selected one by `conflicts_with` or `depends_on` is
+  added. Shared scripts or workflows, a deleted, moved or renamed
+  formula-related file, a config layout the shell reader does not understand, or
+  a first or force-pushed `main` select every formula. `pyproject.toml` and
+  `uv.lock` select nothing: they feed only the generator, and a formula it
+  rewrites is validated when that rewrite is pushed.
 
 If a push's validation fails or times out, a later push that changes a different
 formula does not validate it again; the failed run stays red and the weekly full
