@@ -306,11 +306,34 @@ YAML
 	assert_all
 }
 
-@test "detect-formula-changes: pull request formula change validates all" {
+@test "detect-formula-changes: pull request formula change validates only it" {
 	export EVENT_NAME=pull_request
 	export CHANGED_FILES='Formula/winnow.rb'
 	run bash "$REPO_ROOT/scripts/ci/detect-formula-changes.sh"
+	assert_selected "winnow"
+	[[ "$output" == *"Validating formulas changed by this pull request: winnow"* ]]
+}
+
+@test "detect-formula-changes: release-bot lintro PR validates only lintro formulas" {
+	export EVENT_NAME=pull_request
+	export CHANGED_FILES=$'Formula/lintro.rb\nFormula/lintro-full.rb'
+	run bash "$REPO_ROOT/scripts/ci/detect-formula-changes.sh"
+	assert_selected "lintro lintro-full"
+}
+
+@test "detect-formula-changes: pull request shared script change validates all" {
+	export EVENT_NAME=pull_request
+	export CHANGED_FILES=$'scripts/ci/validate-formulas.sh\nFormula/winnow.rb'
+	run bash "$REPO_ROOT/scripts/ci/detect-formula-changes.sh"
 	assert_all
+}
+
+@test "detect-formula-changes: pull request docs change validates nothing" {
+	export EVENT_NAME=pull_request
+	export CHANGED_FILES=$'README.md\npyproject.toml'
+	run bash "$REPO_ROOT/scripts/ci/detect-formula-changes.sh"
+	[ "$status" -eq 0 ]
+	[ "$(output_value formula)" = "false" ]
 }
 
 @test "detect-formula-changes: every formula source in the repo is mapped" {

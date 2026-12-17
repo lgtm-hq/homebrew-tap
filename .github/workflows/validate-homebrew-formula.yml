@@ -5,8 +5,10 @@ name: Quality Check - Homebrew Formula Validation (Tap)
 # PR, or non-formula PRs deadlock on a check that never runs. The workflow runs
 # on all PRs; the `changes` job decides whether the full macOS validation is
 # needed, and the `validate-formula` job reports success cheaply when it is not.
-# A push to main validates only the formulas the push changed (#661); pull
-# requests, the merge queue and manual dispatch validate every formula.
+# Pushes to main, pull requests and the merge queue validate only the formulas
+# the change touched (#661); a change to shared files (scripts/, the
+# validation workflows, .gitattributes) and manual dispatch validate every
+# formula.
 
 'on':
   workflow_dispatch:
