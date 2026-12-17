@@ -168,9 +168,15 @@ make_git_repo() {
 	[[ "$output" == *"Validating formulas changed by this push: winnow"* ]]
 }
 
-@test "detect-formula-changes: push of lintro formula validates only lintro" {
+@test "detect-formula-changes: push of lintro formula validates it and lintro-full" {
+	# lintro and lintro-full declare conflicts_with each other.
 	run_push 'Formula/lintro.rb'
-	assert_selected "lintro"
+	assert_selected "lintro lintro-full"
+}
+
+@test "detect-formula-changes: push of an unlinked formula validates only it" {
+	run_push 'Formula/winnow.rb'
+	assert_selected "winnow"
 }
 
 @test "detect-formula-changes: push of a shared config validates its formulas" {
@@ -185,7 +191,7 @@ make_git_repo() {
 
 @test "detect-formula-changes: push of two products validates both" {
 	run_push $'Formula/winnow.rb\nFormula/lintro.rb'
-	assert_selected "lintro winnow"
+	assert_selected "lintro lintro-full winnow"
 }
 
 @test "detect-formula-changes: push of shared files validates every formula" {
@@ -365,12 +371,14 @@ YAML
 		fi
 	done < <(git -C "$REPO_ROOT" ls-files)
 
-	# A formula file selects exactly its own formula.
+	# A formula file selects its own formula (plus any linked tap formula).
 	for formula in "$REPO_ROOT"/Formula/*.rb; do
 		name="$(basename "$formula" .rb)"
 		: >"$GITHUB_OUTPUT"
 		run_push "Formula/$name.rb"
-		assert_selected "$name"
+		[ "$status" -eq 0 ]
+		[ "$(output_value formula)" = "true" ]
+		[[ " $(output_value formulas) " == *" $name "* ]]
 	done
 
 	# A config selects exactly the formulas its YAML defines, and together the
@@ -539,12 +547,12 @@ run_tap_pull_request() {
 
 	# The push carries the winnow commit and the merge.
 	run_tap_push "$BASE_COMMIT"
-	assert_selected "lintro winnow"
+	assert_selected "lintro lintro-full winnow"
 
 	# winnow was already pushed; the push carries only the merge.
 	: >"$GITHUB_OUTPUT"
 	run_tap_push "$winnow_commit"
-	assert_selected "lintro"
+	assert_selected "lintro lintro-full"
 }
 
 @test "detect-formula-changes: config the awk reader rejects validates all" {
@@ -717,4 +725,57 @@ assert_awk_reads() {
 			}
 		done < <(available_awks)
 	done
+}
+
+@test "detect-formula-changes: pull request dropping one side of a conflict validates both" {
+	# Removing conflicts_with from lintro-full alone passes lintro-full's audit
+	# but fails lintro's, so lintro must be validated too.
+	make_tap_repo
+	grep -v '^  conflicts_with "lintro"' Formula/lintro-full.rb >Formula/lintro-full.rb.new
+	mv Formula/lintro-full.rb.new Formula/lintro-full.rb
+	git commit -qam 'drop conflict'
+	run_tap_pull_request
+	assert_selected "lintro lintro-full"
+	[[ "$output" == *"Validating formulas changed by this pull request: lintro lintro-full"* ]]
+}
+
+@test "detect-formula-changes: pull request of one unlinked formula validates only it" {
+	make_tap_repo
+	echo '# change' >>Formula/winnow.rb
+	git commit -qam winnow
+	run_tap_pull_request
+	assert_selected "winnow"
+}
+
+@test "detect-formula-changes: pull request diffs from the merge base, not the base tip" {
+	# main moves on after the branch point; only the branch's own change counts.
+	make_tap_repo
+	git checkout -qb feature
+	echo '# change' >>Formula/winnow.rb
+	git commit -qam winnow
+	local head
+	head="$(git rev-parse HEAD)"
+	git checkout -q main
+	echo '# change' >>Formula/lintro.rb
+	git commit -qam lintro
+	export EVENT_NAME=pull_request
+	BASE_SHA="$(git rev-parse HEAD)"
+	export BASE_SHA
+	export HEAD_SHA="$head"
+	git checkout -q feature
+	run bash "$GIT_REPO/scripts/ci/detect-formula-changes.sh"
+	assert_selected "winnow"
+}
+
+@test "detect-formula-changes: merge-group entry selects formulas and says so" {
+	make_tap_repo
+	echo '# change' >>Formula/winnow.rb
+	git commit -qam winnow
+	export EVENT_NAME=merge_group
+	export BASE_SHA="$BASE_COMMIT"
+	HEAD_SHA="$(git rev-parse HEAD)"
+	export HEAD_SHA
+	run bash "$GIT_REPO/scripts/ci/detect-formula-changes.sh"
+	assert_selected "winnow"
+	[[ "$output" == *"Validating formulas changed by this merge group: winnow"* ]]
 }

@@ -51,8 +51,9 @@ if [[ ${#formulas[@]} -eq 0 ]]; then
 fi
 
 # FORMULAS narrows the run to the named formulas (space-separated), as chosen
-# by detect-formula-changes.sh for a push (#661). Unset or empty validates
-# every formula (pull requests, merge queue, dispatch, scheduled validation).
+# by detect-formula-changes.sh for a push, pull request or merge-group entry
+# (#661). Unset or empty validates every formula (shared-file changes,
+# dispatch, scheduled validation).
 FORMULAS="${FORMULAS:-}"
 # `read` stops at the first newline, so a value with a newline or any other
 # control character would silently drop names. Refuse it before installing.

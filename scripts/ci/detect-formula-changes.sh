@@ -10,7 +10,8 @@
 # Selection by event:
 #   pull_request / merge_group (BASE_SHA set)
 #       Only the formulas the change affected, diffed BASE_SHA...HEAD_SHA,
-#       with the same mapping as a push below. Validating every formula on
+#       with the same mapping as a push below, plus the tap formulas linked to
+#       them by conflicts_with/depends_on (pushes get the same expansion). Validating every formula on
 #       every formula PR overran the job timeout once the tap grew (a
 #       one-formula release-bot PR took >20 min, homebrew-tap#702).
 #   push (EVENT_NAME=push)
@@ -105,7 +106,7 @@ formula_exists() {
 # rename or move (git shows only the destination otherwise, so moving a file
 # out of Formula/ or scripts/ would select nothing), and core.quotePath=false
 # prints non-ASCII names as-is instead of quoted, which would defeat the ^
-# anchors below. Names git still quotes select every formula on a push.
+# anchors below. Names git still quotes select every formula.
 changed_paths() {
 	git -c core.quotePath=false diff --name-only --no-renames "$@"
 }
@@ -162,11 +163,45 @@ push_base_is_usable() {
 	git merge-base --is-ancestor "$PUSH_BEFORE" "$HEAD_SHA" 2>/dev/null
 }
 
-# Validate exactly what the changed paths select: nothing, some formulas, or
-# every formula. $1 names the change in log lines ("push", "pull request").
+# Print the tap formulas a formula is linked to by `conflicts_with` or
+# `depends_on`, in either direction, one per line. Homebrew audits such links
+# from both sides (a conflict must be declared by both formulas), so editing
+# one side alone can break the other: dropping `conflicts_with "lintro"` from
+# lintro-full passes lintro-full's audit and fails lintro's.
+linked_formulas() {
+	local name="$1" file other
+	local link_regex='^[[:space:]]*(conflicts_with|depends_on)[[:space:]]+"'
+	for file in "$REPO_ROOT"/Formula/*.rb; do
+		[[ -f "$file" ]] || continue
+		other="$(basename "$file" .rb)"
+		[[ "$other" == "$name" ]] && continue
+		# other -> name: another formula declares a link to this one.
+		if grep -qE "${link_regex}${name}\"" "$file"; then
+			echo "$other"
+		# name -> other: this formula declares a link to another tap formula.
+		elif grep -qE "${link_regex}${other}\"" "$REPO_ROOT/Formula/${name}.rb"; then
+			echo "$other"
+		fi
+	done
+}
+
+# Add every tap formula linked to a selected one (see linked_formulas).
+with_linked_formulas() {
+	local name
+	while IFS= read -r name; do
+		[[ -z "$name" ]] && continue
+		echo "$name"
+		[[ "$name" == "$ALL" ]] && continue
+		linked_formulas "$name"
+	done
+}
+
+# Validate exactly what the changed paths select, plus formulas linked to
+# them: nothing, some formulas, or every formula. $1 names the change in log
+# lines ("push", "pull request", "merge group").
 decide() {
 	local what="$1" selected
-	selected="$(select_formulas <<<"$changed" | LC_ALL=C sort -u)"
+	selected="$(select_formulas <<<"$changed" | with_linked_formulas | LC_ALL=C sort -u)"
 	if [[ -z "$selected" ]]; then
 		echo "No formula-related changes in this ${what}; nothing to validate."
 		emit "false" ""
@@ -202,4 +237,8 @@ elif [[ -z "$BASE_SHA" ]]; then
 else
 	changed="$(changed_paths "${BASE_SHA}...${HEAD_SHA}")"
 fi
-decide "pull request"
+if [[ "$EVENT_NAME" == "merge_group" ]]; then
+	decide "merge group"
+else
+	decide "pull request"
+fi
