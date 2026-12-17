@@ -24,8 +24,8 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.189.0/lintro-macos-arm64"
-      sha256 "f0243701d6b4923a91c32f477b3acd0285a7185a1932f5194656bda12cfbf028"
+      url "https://github.com/lgtm-hq/py-lintro/archive/refs/tags/v0.190.0.tar.gz"
+      sha256 "730f269bc8900e28500b46199cb1b213615ad8be09a2205abee479b3e96e2643"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
