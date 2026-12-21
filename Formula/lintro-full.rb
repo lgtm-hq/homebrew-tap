@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/a0/5b/ccee617d4a5596c0caf6a2cd7dc608ec84b17d4764da9deaeaf6ce4a1fc2/lintro-0.190.0.tar.gz"
-  sha256 "3d0b0fc3a6e0c935c0a0d64d217959d2843f2526de58ba653be2e34160e2d83b"
+  url "https://files.pythonhosted.org/packages/95/75/55eeb966a53d4b487cb6e2edd12c4c178a33e3bbaef9072c17c92484fe36/lintro-0.191.0.tar.gz"
+  sha256 "b10a1fe96bec2acd41fc7a05a0c11f6a3392138e9a6195a146fca7d7494fcf30"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -58,8 +58,8 @@ class LintroFull < Formula
   end
 
   resource "astroid" do
-    url "https://files.pythonhosted.org/packages/81/eb/733b277584a6b87059e42b97891eb34a5c347589cddd010636231ac6a5a4/astroid-4.4.1.tar.gz"
-    sha256 "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
+    url "https://files.pythonhosted.org/packages/29/c5/305d7512148b4d40b012a34edd6d448e27532bc2070d206ef0d1b503b574/astroid-4.4.2.tar.gz"
+    sha256 "9766f4ee4294b678dc73455546fc9a6ee403d711629a7a324dd77d61fef12dbe"
   end
 
   resource "certifi" do
@@ -113,8 +113,8 @@ class LintroFull < Formula
   end
 
   resource "import-linter" do
-    url "https://files.pythonhosted.org/packages/77/e1/2b459e6666297634e1f6461a51851eb50f64e571f4351cb4ad51fad312d5/import_linter-2.17.tar.gz"
-    sha256 "74a4640c96b71965624d296508c3274655d3e4c2593c27b8330dd0570ebd6886"
+    url "https://files.pythonhosted.org/packages/44/07/139ada057c093cb2edd4db303a1eae2bb987fbfa4d9350ae830f770746a3/import_linter-2.18.tar.gz"
+    sha256 "679dc9c428511edbca2bd6911534b3a855f55800a4ec5997bcd22e12e1e16399"
   end
 
   resource "loguru" do
@@ -123,8 +123,8 @@ class LintroFull < Formula
   end
 
   resource "markdown-it-py" do
-    url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-    sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+    url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+    sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
   end
 
   resource "mccabe" do
@@ -153,8 +153,8 @@ class LintroFull < Formula
   end
 
   resource "platformdirs" do
-    url "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
-    sha256 "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
+    url "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz"
+    sha256 "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"
   end
 
   resource "pydantic" do
@@ -168,8 +168,8 @@ class LintroFull < Formula
   end
 
   resource "pylint" do
-    url "https://files.pythonhosted.org/packages/30/5e/5a1e8c476c1a5905cbd7bc19057e1e21bab8d24dc3e6379538ad77351728/pylint-4.2.0.tar.gz"
-    sha256 "6549f5534b6236aaa0848657a049b1a87cf95613f2bc7927aeb8301f744307d2"
+    url "https://files.pythonhosted.org/packages/a4/9c/9514cdeb4390fc6b7a681117a6bf31b8ea45b6fe5a44c99d5c46e72dc9ee/pylint-4.2.1.tar.gz"
+    sha256 "a3ef6a6e0d8028dcc89ca7226e4e52dafd3d1c9fd713142be9e8aeaa1e54bd0f"
   end
 
   resource "pyyaml" do
