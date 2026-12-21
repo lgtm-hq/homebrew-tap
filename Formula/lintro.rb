@@ -24,16 +24,16 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.190.0/lintro-macos-arm64"
-      sha256 "8634d04fd0fc6bf59e3a93e1d298c4974b9be1931c7250ed4d142c97ecd02d4d"
+      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.191.0/lintro-macos-arm64"
+      sha256 "09757092d9734f5c51721f2e0f62487a82eed27161ff7b433abf10b7449833f4"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
       # Intel Macs install the same version from the PyPI sdist into a
       # Homebrew Python virtualenv. Every Python dependency is a url+sha256
       # pinned resource below; nothing is resolved from PyPI at install time.
-      url "https://files.pythonhosted.org/packages/a0/5b/ccee617d4a5596c0caf6a2cd7dc608ec84b17d4764da9deaeaf6ce4a1fc2/lintro-0.190.0.tar.gz"
-      sha256 "3d0b0fc3a6e0c935c0a0d64d217959d2843f2526de58ba653be2e34160e2d83b"
+      url "https://files.pythonhosted.org/packages/95/75/55eeb966a53d4b487cb6e2edd12c4c178a33e3bbaef9072c17c92484fe36/lintro-0.191.0.tar.gz"
+      sha256 "b10a1fe96bec2acd41fc7a05a0c11f6a3392138e9a6195a146fca7d7494fcf30"
 
       depends_on "rust" => :build
       depends_on "libyaml"
@@ -131,18 +131,18 @@ class Lintro < Formula
       end
 
       resource "markdown-it-py" do
-        url "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
-        sha256 "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+        url "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz"
+        sha256 "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"
       end
 
       resource "mcp" do
-        url "https://files.pythonhosted.org/packages/9d/8d/e0d339616f4810e9051d4aba6887afab289ab1f81875fe908b606cdfd0e3/mcp-2.3.0.tar.gz"
-        sha256 "8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"
+        url "https://files.pythonhosted.org/packages/41/05/35f6937746fb272bafd1b0b2cabf497babadfec71c3e6bbbff812aa387a0/mcp-2.4.0.tar.gz"
+        sha256 "d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"
       end
 
       resource "mcp-types" do
-        url "https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-2.3.0.tar.gz"
-        sha256 "d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"
+        url "https://files.pythonhosted.org/packages/f1/25/ece32408c8088058c25293bf89f440b94365a235cff0fd826470eaad782d/mcp_types-2.4.0.tar.gz"
+        sha256 "e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"
       end
 
       resource "mdurl" do
@@ -151,8 +151,8 @@ class Lintro < Formula
       end
 
       resource "opentelemetry-api" do
-        url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
-        sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
+        url "https://files.pythonhosted.org/packages/ce/34/4c10355ecd42186c1b6585ec1bb8515e7ea2b62aa271664feb60f723e9e1/opentelemetry_api-1.46.2.tar.gz"
+        sha256 "8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"
       end
 
       resource "packaging" do
@@ -186,8 +186,8 @@ class Lintro < Formula
       end
 
       resource "python-multipart" do
-        url "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz"
-        sha256 "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+        url "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz"
+        sha256 "fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"
       end
 
       resource "pyyaml" do
@@ -216,8 +216,8 @@ class Lintro < Formula
       end
 
       resource "starlette" do
-        url "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
-        sha256 "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
+        url "https://files.pythonhosted.org/packages/91/87/250059077b15ef8892c054aa12a5cf4c7dc9e546c5d91bc07ccfb04c6e56/starlette-1.11.2.tar.gz"
+        sha256 "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
       end
 
       resource "tabulate" do
