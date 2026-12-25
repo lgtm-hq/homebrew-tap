@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/ed/52/f8aab34c8c5f965232c0f6cc9f061d4f13c3fe02c0b4235a5148308b8033/lintro-0.192.0.tar.gz"
-  sha256 "823c5c24a194a0d95e73d703eb09fea5019117387810dee883898705af5a35d2"
+  url "https://files.pythonhosted.org/packages/8c/eb/2addcc39dbfe44d27d842a2af62071f704c579fa8a4b9ce182ec52a88fb3/lintro-0.193.0.tar.gz"
+  sha256 "e604e11ece2f41f9732b896fae44a8076fd4f75d4635bf9be3e93a54e4725b58"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -163,8 +163,8 @@ class LintroFull < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "pylint" do
@@ -209,8 +209,8 @@ class LintroFull < Formula
 
   # pydoclint - use wheel for consistency
   resource "pydoclint" do
-    url "https://files.pythonhosted.org/packages/6e/45/9aea4898fcfbb3ed973eb23f6b83c677bb8bcecb59e9681fae6da82bb3be/pydoclint-0.12.0-py3-none-any.whl"
-    sha256 "28f5763a865cb19b54883dfe68b05b01d2c2fc2e8d59dcf424cc345bc976a689"
+    url "https://files.pythonhosted.org/packages/20/dc/fd89109eb052b7fcffe9f2bdea4d8158aa612806566fd6864606bd1e1548/pydoclint-0.12.1-py3-none-any.whl"
+    sha256 "b4db1244f981ca5ea4658d7969861dd8090a5ea0fd7a72bcff0bd9c15095fdcf"
   end
   # isort (pylint) - its sdist's build requirements include mypy's compiled toolchain; use the wheel
   resource "isort" do

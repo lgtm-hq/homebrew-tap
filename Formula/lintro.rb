@@ -24,16 +24,16 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.192.0/lintro-macos-arm64"
-      sha256 "b365453d9e23f5fb27260aa317bec43d49d2e918189f778557e25eb4652656b4"
+      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.193.0/lintro-macos-arm64"
+      sha256 "d323a878ff0a7c5219319baa93c2c3acf19a635bee2b10718feed4b1fd11f3fb"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
       # Intel Macs install the same version from the PyPI sdist into a
       # Homebrew Python virtualenv. Every Python dependency is a url+sha256
       # pinned resource below; nothing is resolved from PyPI at install time.
-      url "https://files.pythonhosted.org/packages/ed/52/f8aab34c8c5f965232c0f6cc9f061d4f13c3fe02c0b4235a5148308b8033/lintro-0.192.0.tar.gz"
-      sha256 "823c5c24a194a0d95e73d703eb09fea5019117387810dee883898705af5a35d2"
+      url "https://files.pythonhosted.org/packages/8c/eb/2addcc39dbfe44d27d842a2af62071f704c579fa8a4b9ce182ec52a88fb3/lintro-0.193.0.tar.gz"
+      sha256 "e604e11ece2f41f9732b896fae44a8076fd4f75d4635bf9be3e93a54e4725b58"
 
       depends_on "rust" => :build
       depends_on "libyaml"
@@ -91,8 +91,8 @@ class Lintro < Formula
       end
 
       resource "httpcore2" do
-        url "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz"
-        sha256 "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+        url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
+        sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
       end
 
       resource "httpx" do
@@ -101,8 +101,8 @@ class Lintro < Formula
       end
 
       resource "httpx2" do
-        url "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz"
-        sha256 "f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"
+        url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
+        sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
       end
 
       resource "identify" do
@@ -136,13 +136,13 @@ class Lintro < Formula
       end
 
       resource "mcp" do
-        url "https://files.pythonhosted.org/packages/41/05/35f6937746fb272bafd1b0b2cabf497babadfec71c3e6bbbff812aa387a0/mcp-2.4.0.tar.gz"
-        sha256 "d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"
+        url "https://files.pythonhosted.org/packages/b4/15/6cf6ac2bd3132052f1339f366a5684940083a291834ce973bd6cead7c083/mcp-2.4.1.tar.gz"
+        sha256 "9617ceb4193b1f6600c38749a71a5ec707fbc1201f8ae5bff2d951252eb5030d"
       end
 
       resource "mcp-types" do
-        url "https://files.pythonhosted.org/packages/f1/25/ece32408c8088058c25293bf89f440b94365a235cff0fd826470eaad782d/mcp_types-2.4.0.tar.gz"
-        sha256 "e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"
+        url "https://files.pythonhosted.org/packages/7b/c6/7826eabde68c0a74093477d0f07d81b418ceaa49812a5e19d8745c017af9/mcp_types-2.4.1.tar.gz"
+        sha256 "330e190ecf6bf41386cf101fd275545f68479887c2c44d622658d749b367295a"
       end
 
       resource "mdurl" do
@@ -176,8 +176,8 @@ class Lintro < Formula
       end
 
       resource "pygments" do
-        url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-        sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+        url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+        sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
       end
 
       resource "pyjwt" do
@@ -206,8 +206,8 @@ class Lintro < Formula
       end
 
       resource "rpds-py" do
-        url "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz"
-        sha256 "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12"
+        url "https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz"
+        sha256 "25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81"
       end
 
       resource "sse-starlette" do
