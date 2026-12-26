@@ -24,16 +24,16 @@ class Lintro < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.194.0/lintro-macos-arm64"
-      sha256 "9f18786cda9bc31d69a3e2cd4f2e0b7830785673cc054976872ed59f16d346f0"
+      url "https://github.com/lgtm-hq/py-lintro/releases/download/v0.195.0/lintro-macos-arm64"
+      sha256 "37767615afaad1bc0f355f95d6c0d8fbe342d25a2632ecbbef7a8fac86b55d3b"
     end
     on_intel do
       # No x86_64 release binary is published (lgtm-hq/py-lintro#2579), so
       # Intel Macs install the same version from the PyPI sdist into a
       # Homebrew Python virtualenv. Every Python dependency is a url+sha256
       # pinned resource below; nothing is resolved from PyPI at install time.
-      url "https://files.pythonhosted.org/packages/46/c0/a598eef4ca54a444aca14e7e49554868e3bfa59a4acbc0899771f581d180/lintro-0.194.0.tar.gz"
-      sha256 "88ad6f17bfc1866ba427504d9d459cdb662bdbf4ce8e0e57bd2f96ac1b4378d2"
+      url "https://files.pythonhosted.org/packages/67/21/002ce36e39edc7fd75772acb93e5ff58467c0b5c1fa64cb93f6a5895c4e2/lintro-0.195.0.tar.gz"
+      sha256 "3c839454351821512a138ff127c68840fabae1a18dc1340f9196aad6684479e9"
 
       depends_on "rust" => :build
       depends_on "libyaml"
@@ -211,8 +211,8 @@ class Lintro < Formula
       end
 
       resource "sse-starlette" do
-        url "https://files.pythonhosted.org/packages/cf/da/71994d1a28a031c9b295196317ce1131c0c2f6e015ecfff7f2613cd33793/sse_starlette-4.0.2.tar.gz"
-        sha256 "525f5965119cfe176966e305a54cd21ffe804df812e8d77263626c4e15859cc5"
+        url "https://files.pythonhosted.org/packages/58/af/24c17900062dc8707632fa44de66573d6dc587d4fb3fe270a0f74be3c9a2/sse_starlette-4.0.3.tar.gz"
+        sha256 "e5c1b6f43ff93c072b086902b8be604d94c74baa804901e2d0c8aac1adf751e4"
       end
 
       resource "starlette" do
