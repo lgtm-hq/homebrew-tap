@@ -8,8 +8,8 @@ class Winnow < Formula
 
   desc "Organize, deduplicate, and keep the best from your media library"
   homepage "https://github.com/lgtm-hq/winnow"
-  url "https://files.pythonhosted.org/packages/31/26/cb5968dd7bcdda7fdd6aa296cec374609447eaa4c0d987ab90e5945f2b53/winnow_media-0.39.2.tar.gz"
-  sha256 "fbeeb935d03e96033041f9760ad07d696359c3107baa862500852780e17c9fc5"
+  url "https://files.pythonhosted.org/packages/a5/42/0a0d16cf3d985015be0643adc1ffcb99f9d2e5adb930fe83b4d86cba0713/winnow_media-0.39.3.tar.gz"
+  sha256 "e050d6b0d0d58f88dd7fcb75daf89c48288a5b6ef6270b4a5780b0c1cf5d4e77"
   license "MIT"
 
   livecheck do
@@ -104,12 +104,12 @@ class Winnow < Formula
   # numpy requires native compilation - use platform-specific wheels
   resource "numpy" do
     on_arm do
-      url "https://files.pythonhosted.org/packages/d4/9a/01a332ebb0899ddb14d782f86ed66d080463e5387a8778029462d1902019/numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl"
-      sha256 "7e71ac4284c700afa654e2d15b1b174166710dca932f24045e5dc92001b5bda0"
+      url "https://files.pythonhosted.org/packages/66/c1/80487c5b127f52879047a26c33b9a1ccfc1d157fc7f575785a8a37ebaac5/numpy-2.6.0-cp313-cp313-macosx_11_0_arm64.whl"
+      sha256 "9eeeceb4fb03730bd7358406e5fcb4a8a8d9a4dd132a0aa0ba929bcdff4e4d62"
     end
     on_intel do
-      url "https://files.pythonhosted.org/packages/0f/fa/4ae71d860267f2f9eaf7640516f693acf61c9575d48157cdea459c0215aa/numpy-2.5.5-cp313-cp313-macosx_10_13_x86_64.whl"
-      sha256 "228e3d90e967495d61ddc79dd64e95267aae3bcf1b1c516a6186429106a0b444"
+      url "https://files.pythonhosted.org/packages/bd/18/c79c7d1cbb4848f0f38bfdfb2ac2489d9e498138a1a64dc5b854267873a7/numpy-2.6.0-cp313-cp313-macosx_10_13_x86_64.whl"
+      sha256 "ef0c101862ee859a2c50add428b2ddc6e743ee7a7e566347bf3d1b3dc587dbc3"
     end
   end
   # pillow requires native compilation - use platform-specific wheels
