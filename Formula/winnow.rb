@@ -8,8 +8,8 @@ class Winnow < Formula
 
   desc "Organize, deduplicate, and keep the best from your media library"
   homepage "https://github.com/lgtm-hq/winnow"
-  url "https://files.pythonhosted.org/packages/87/9a/1148a2a52c21f0e464bbec0073237592122fa7ec6c2cae282c6b43888129/winnow_media-0.39.4.tar.gz"
-  sha256 "5e76ddf67763859670dd6a63643b4c9c674957597f3114a7be43dab006ac55b2"
+  url "https://files.pythonhosted.org/packages/72/32/7c8982f28e7555ebc7e3950402701762349501fcf0f313b166fcedeb5429/winnow_media-0.39.5.tar.gz"
+  sha256 "0aabd28b10da10761072a984e5e8d657522c46badd507644d3503222ca5a09c0"
   license "MIT"
 
   livecheck do
