@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/67/21/002ce36e39edc7fd75772acb93e5ff58467c0b5c1fa64cb93f6a5895c4e2/lintro-0.195.0.tar.gz"
-  sha256 "3c839454351821512a138ff127c68840fabae1a18dc1340f9196aad6684479e9"
+  url "https://files.pythonhosted.org/packages/79/cd/628793b0ca68ad36bad7635d54b279997e2aaab4a35782e51e40cd9de77c/lintro-0.195.1.tar.gz"
+  sha256 "3b9ee65608de118db745a40ed09d42fce0da6147d01e0534f21dff54f27d390e"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -48,8 +48,8 @@ class LintroFull < Formula
 
   # Pure Python library dependencies
   resource "annotated-types" do
-    url "https://files.pythonhosted.org/packages/5f/56/a8120250d128bed162cd73c76d45f6ef9991f3e068f62a8ee060afa3104a/annotated_types-0.8.0.tar.gz"
-    sha256 "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7"
+    url "https://files.pythonhosted.org/packages/e6/03/54b10bdbc876e04212438dcc5701ed3f5baa5c4ad0ab0af981ffb2479754/annotated_types-0.9.0.tar.gz"
+    sha256 "11f17b0eb9a5cfd57c449c85cc6e642cd0f741ed77b0f9edd66b90d1b693aeb4"
   end
 
   resource "anyio" do
