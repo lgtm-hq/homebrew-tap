@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/79/cd/628793b0ca68ad36bad7635d54b279997e2aaab4a35782e51e40cd9de77c/lintro-0.195.1.tar.gz"
-  sha256 "3b9ee65608de118db745a40ed09d42fce0da6147d01e0534f21dff54f27d390e"
+  url "https://files.pythonhosted.org/packages/a4/b8/64c1ca7fa251160a7be2fe55c8d95e38fbf2ce5a7f5cb775ce59afe9d154/lintro-0.195.2.tar.gz"
+  sha256 "12f80890c89592d429e85fe875b34a8dd1a509f6c7aac1b3cd8047bf498ac373"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
@@ -53,8 +53,8 @@ class LintroFull < Formula
   end
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "astroid" do
