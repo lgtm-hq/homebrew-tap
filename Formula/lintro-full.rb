@@ -8,8 +8,8 @@ class LintroFull < Formula
 
   desc "Unified CLI for code quality (all tools included)"
   homepage "https://github.com/lgtm-hq/py-lintro"
-  url "https://files.pythonhosted.org/packages/6c/59/d0503d2b3b5cac0e8e30ea2b700073277eb29305979d73422f6c7035ceca/lintro-0.195.5.tar.gz"
-  sha256 "54e60584d8dc351d03f781e08b915fe8850c95d70db6d06da7cb0e4af5404533"
+  url "https://files.pythonhosted.org/packages/92/f1/84f28c735055e8fe937bec3447484ac3f667487f1a2694dc17e173cce924/lintro-0.196.0.tar.gz"
+  sha256 "7f8fa86184694e709c781e30d89b84615a93112f3a6a55ce6cd6634bbf7b2568"
   license "MIT"
   head "https://github.com/lgtm-hq/py-lintro.git", branch: "main"
 
