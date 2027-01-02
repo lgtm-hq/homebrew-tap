@@ -1,0 +1,28 @@
+---
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/workflows/**'
+          - '.github/labeler.yml'
+          - 'scripts/ci/**'
+
+release:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'Formula/**'
+          - 'formulas/**'
+
+testing:
+  - changed-files:
+      - any-glob-to-any-file: 'tests/**'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: '*.md'
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'pyproject.toml'
+          - 'uv.lock'
+          - 'renovate.json'

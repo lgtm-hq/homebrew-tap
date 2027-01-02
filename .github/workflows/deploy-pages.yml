@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: read
     env:
-      LGTM_CI_TOOLING_REF: 5d9a24564b57557c47b030562d49eb300c2c9894 # v0.124.0
+      LGTM_CI_TOOLING_REF: b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
     steps:
       # Direct remote harden-runner step: the lgtm-ci local composite was
       # removed in v0.50.0 (lgtm-ci#467), and GitHub skips pre hooks for
@@ -90,16 +90,9 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ${{ vars.LGTM_CI_RUNNER || 'ubuntu-26.04' }}
-    timeout-minutes: 10
+    # yamllint disable-line rule:line-length
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-deploy-pages.yml@b01d84807b4e2fd5ee3bf4306c06ae5e97c79caa # v0.138.1
     permissions:
-      pages: write # deploy to GitHub Pages
-      id-token: write # verify deployment origin (OIDC)
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        # yamllint disable-line rule:line-length
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      contents: read
+      pages: write
+      id-token: write
