@@ -353,8 +353,11 @@ YAML
 	# pyproject.toml and uv.lock feed only the generator; validation checks
 	# the committed formula files and calls no Python.
 	local non_formula='^(tests/|[^/]+\.md$|LICENSE$|pyproject\.toml$|uv\.lock$|renovate\.json$'
-	non_formula+='|\.github/(CODEOWNERS|PULL_REQUEST_TEMPLATE\.md|actionlint\.yaml)$'
-	non_formula+='|\.github/workflows/(ai-review|all-checks-gate|ci|deploy-pages|merge-release-bot-pr|pr-auto-assign|scheduled-validation)\.yml$'
+	non_formula+='|\.github/(CODEOWNERS|PULL_REQUEST_TEMPLATE\.md|actionlint\.yaml|labeler\.yml)$'
+	non_formula+='|\.github/workflows/(ai-review|all-checks-gate|all-checks-gate-rerun'
+	non_formula+='|auto-rerun-on-infra-failure|ci|dependency-review|deploy-pages|file-breakdown'
+	non_formula+='|merge-release-bot-pr|pr-auto-assign|pr-labeler|scheduled-validation'
+	non_formula+='|scorecards|semantic-pr-title|validate-action-pinning)\.yml$'
 	non_formula+='|\.(gitignore|lintro-config\.yaml|lintro-ignore|markdownlint-cli2\.jsonc|prettierignore|prettierrc\.json|shellcheckrc|typos\.toml|yamllint)$)'
 	while IFS= read -r path; do
 		: >"$GITHUB_OUTPUT"
